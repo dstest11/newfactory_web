@@ -4,7 +4,7 @@ Symfony 7.4 inline-editable marketing site for new-factory.cz — Czech crypto-m
 
 ## Tech stack
 
-- Symfony 7.4 + PHP 8.4 (shared `nginx_fpm_shared` container, since 2026-05-15 cutover; image sha-4b6e368f). composer.json may still have `platform.php` pin from earlier work — keep it at 8.3.99 only if Symfony 7.x compatibility requires.
+- Symfony 7.4 + PHP 8.4 (shared `nginx_fpm_shared` container, since 2026-05-15 cutover; image sha-4b6e368f). `composer.json` pins `config.platform.php` to 8.4.28 (same as runtime; guarded by `tests/BuildGuard/ComposerPlatformTest.php`).
 - Strapi v5 (shared instance at `strapi.dosmart.world`) for content + auth — **no local DB**
 - `dosmart/cms-core-bundle` Plan 03 inline-edit overlay
 - `dstest11/mail-http-sdk` (HTTPS → ell06 mail-http-api — DO blocks SMTP egress)
