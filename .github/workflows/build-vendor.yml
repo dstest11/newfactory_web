@@ -2,7 +2,7 @@ name: Build vendor artifact
 
 # Phase B of the deploy refactor (see infra
 # docker-compose-for-do-droplet/docs/DEPLOYMENT_STRATEGY.md). Runs
-# `composer install --no-dev` in a PHP 8.3 GH Actions runner (4 vCPU /
+# `composer install --no-dev` in a PHP 8.4 GH Actions runner (4 vCPU /
 # 16 GB), tarballs vendor/ + public/build/ + public/bundles/, and uploads
 # to DigitalOcean Spaces (`dosmart-fra1` bucket, prefix
 # `deploy-artifacts/<app>/vendor-<sha>.tar.gz`).
@@ -29,9 +29,9 @@ on:
   workflow_call:
     inputs:
       php_version:
-        description: "PHP version to use for composer install (must match nginx-fpm-shared runtime — currently 8.3)"
+        description: "PHP version to use for composer install (must match nginx-fpm-shared runtime — currently 8.4)"
         required: false
-        default: "8.3"
+        default: "8.4"
         type: string
       php_extensions:
         description: "Comma-separated PHP extensions list (must match the runtime baked into nginx-fpm-shared)"
@@ -52,9 +52,9 @@ on:
   workflow_dispatch:
     inputs:
       php_version:
-        description: "PHP version override (default 8.3)"
+        description: "PHP version override (default 8.4)"
         required: false
-        default: "8.3"
+        default: "8.4"
         type: string
 
 # Concurrency: cancel in-progress build-vendor runs for the same ref
@@ -166,7 +166,7 @@ jobs:
         uses: shivammathur/cache-extensions@v1
         with:
           key: php-extensions-cache-v1
-          php-version: ${{ inputs.php_version || '8.3' }}
+          php-version: ${{ inputs.php_version || '8.4' }}
           extensions: ${{ inputs.php_extensions || 'pdo, pdo_mysql, pdo_pgsql, pdo_sqlite, mbstring, xml, intl, gd, zip, gmp, bcmath' }}
 
       - name: Restore cached PHP extensions
@@ -177,11 +177,11 @@ jobs:
           key: ${{ steps.extcache.outputs.key }}
           restore-keys: ${{ steps.extcache.outputs.key }}
 
-      - name: Setup PHP ${{ inputs.php_version || '8.3' }}
+      - name: Setup PHP ${{ inputs.php_version || '8.4' }}
         if: steps.cache_check.outputs.hit != 'true'
         uses: shivammathur/setup-php@v2
         with:
-          php-version: ${{ inputs.php_version || '8.3' }}
+          php-version: ${{ inputs.php_version || '8.4' }}
           tools: composer:v2
           # Default matches the runtime extension list baked into
           # nginx-fpm-shared (see infra repo nginx_fpm_server/Dockerfile).
